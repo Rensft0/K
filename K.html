@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .padlock {
+            position: relative;
+            width: 110px;
+            height: 135px;
+            margin: 40px auto;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .padlock:active {
+            transform: scale(0.95);
+        }
+
+        .shackle {
+            position: absolute;
+            top: 0;
+            left: 15px;
+            width: 70px;
+            height: 60px;
+            border: 12px solid #d1d8e0;
+            border-bottom: none;
+            border-top-left-radius: 35px;
+            border-top-right-radius: 35px;
+            transition: transform 0.4s ease, border-color 0.4s ease;
+            z-index: 1;
+            box-shadow: inset 0 3px 5px rgba(0,0,0,0.05);
+        }
+
+        .body {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 110px;
+            height: 90px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            border-radius: 20px;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(255, 154, 158, 0.4), 
+                        inset 0 2px 5px rgba(255, 255, 255, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .keyhole-wrapper {
+            position: relative;
+            width: 24px;
+            height: 34px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .keyhole {
+            width: 10px;
+            height: 14px;
+            background-color: #ffffff;
+            border-radius: 50% 50% 0 0;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .keyhole::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 2px;
+            width: 6px;
+            height: 8px;
+            background-color: #ffffff;
+            border-radius: 0 0 2px 2px;
+        }
+
+        .padlock.unlocked .shackle {
+            transform: translateY(-12px) rotate(-15deg);
+            border-color: #a5b1c2;
+        }
+
+        .padlock.unlocked .body {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            box-shadow: 0 10px 25px rgba(161, 196, 253, 0.4), 
+                        inset 0 2px 5px rgba(255, 255, 255, 0.6);
+        }
+
+        .message {
+            margin-top: 25px;
+            font-size: 22px;
+            color: #2f3542;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .instruction {
+            margin-top: 15px;
+            font-size: 13px;
+            color: #747d8c;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" onclick="toggleLock()">
+        <div class="padlock" id="padlock">
+            <div class="shackle" id="shackle"></div>
+            <div class="body">
+                <div class="keyhole-wrapper">
+                    <div class="keyhole"></div>
+                </div>
+            </div>
+        </div>
+        <div class="instruction" id="instruction">Tap to unlock</div>
+        <div class="message" id="message">Hey, ofc magtataka ka why ako nag send ng code sayo AAHAHAH kasi ba naman i saw ur note. Ayoko namang makita kang ganyan parang burnout na nahihirapan na mag isa. I know grabe na yung pressure sa school ngayon at ang dami mong probs (i think?), pero gusto ko lang munang huminga ka kahit sandali. You’ve been working so hard, and I'm so so proud of you. Kahit paunti unti lang, take it one step at a time. U dont even need na solusyunan lahat ngayong gabi. Kung kailangan mo ng listener, karamay o kahit ano uhh HAHAHA kahit ung mag sstay lang sayo while nag r-rest ka, nandito lang ako para sayo. And i just wanted to share u this verse.. Joshua 1:9: "Be strong and courageous. Do not be afraid; do not be discouraged, for the Lord your God will be with you wherever you go." kakayanin mo iyanzz. Siningit ko lang to dito sa code na to yung letter kasi baka sakaling mapangiti ka man lang kahit onti ngayong gabing pagod na pagod ka. Get some rest na ha? You deserve a break, hehe</div>
+    </div>
+
+    <script>
+        function toggleLock() {
+            const padlock = document.getElementById('padlock');
+            const message = document.getElementById('message');
+            const instruction = document.getElementById('instruction');
+
+            const isUnlocked = padlock.classList.contains('unlocked');
+
+            if (isUnlocked) {
+                padlock.classList.remove('unlocked');
+                message.classList.remove('show');
+                instruction.innerText = 'Tap to unlock';
+                instruction.style.color = '#747d8c';
+            } else {
+                padlock.classList.add('unlocked');
+                message.classList.add('show');
+                instruction.innerText = 'Unlocked! Tap again to lock';
+                instruction.style.color = '#70a1ff';
+            }
+        }
+    </script>
+
+</body>
+</html>
